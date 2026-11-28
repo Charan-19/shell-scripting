@@ -18,17 +18,17 @@ spec:
       port: 3306
       targetPort: 3306
 ---
-apiVersion: v1
-kind: Secret
-metadata:
-  name: mysql
-  namespace: roboshop
-  labels:
-    component: mysql
-    project: roboshop
-    tier: app
-data:
- MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQ=="
+# apiVersion: v1
+# kind: Secret
+# metadata:
+#   name: mysql
+#   namespace: roboshop
+#   labels:
+#     component: mysql
+#     project: roboshop
+#     tier: app
+# data:
+#  MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQ=="
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -58,18 +58,24 @@ spec:
         - name: mysql
           image: saicharan452/mysql:2.0
           volumeMounts:
-          - name: mysql-secret
-            mountPath: /tmp/mysql_root_password.txt
-            subPath: mysql_root_password.txt
-          # - name: mysql-data
-          #   mountPath: /var/lib/mysql
-      volumes:
-        - name: mysql-secret 
-          secret:
-            secretName: mysql
-            items:
-              - key: MYSQL_ROOT_PASSWORD
-                path: mysql_root_password.txt
+      #     - name: mysql-secret
+      #       mountPath: /tmp/mysql_root_password.txt
+      #       subPath: mysql_root_password.txt
+            - name: mysql-data
+              mountPath: /var/lib/mysql
+      # volumes:
+      #   - name: mysql-secret 
+      #     secret:
+      #       secretName: mysql
+      #       items:
+      #         - key: MYSQL_ROOT_PASSWORD
+      #           path: mysql_root_password.txt
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: mysql-root-password
   volumeClaimTemplates:
   - metadata:
       name: mysql-data
