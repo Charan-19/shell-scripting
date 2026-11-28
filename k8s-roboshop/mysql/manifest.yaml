@@ -56,7 +56,7 @@ spec:
     spec:
       containers:
         - name: mysql
-          image: saicharan452/mysql:2.0
+          image: saicharan452/mysql:3.0
           volumeMounts:
       #     - name: mysql-secret
       #       mountPath: /tmp/mysql_root_password.txt
