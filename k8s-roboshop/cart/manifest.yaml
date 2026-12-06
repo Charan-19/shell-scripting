@@ -35,6 +35,17 @@ spec:
        project: roboshop
        tier: app
    spec:
+     initContainers:
+        - name: wait-for-redis
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z -w 2 redis 6379; do
+                echo "Waiting for Redis..."
+                sleep 3
+              done
      containers:
      - name: cart
        image: saicharan452/cart:2.0
@@ -48,6 +59,13 @@ spec:
          limits:
            memory: "256Mi"
            cpu: "100m"
+       readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
 ---
 apiVersion: v1
 kind: Service
