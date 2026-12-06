@@ -119,11 +119,19 @@ function requireRedis(req, res, next) {
     next();
 }
 
-// Health endpoint
+// Health endpoint (for Liveness Probe - checks local process only)
 app.get('/health', (req, res) => {
     res.json({
         app: 'OK',
         redis: redisConnected
+    });
+});
+
+// Readiness endpoint (for Readiness Probe - returns 200 only when Redis is connected, else 503)
+app.get('/ready', requireRedis, (req, res) => {
+    res.status(200).json({
+        status: 'READY',
+        redis: true
     });
 });
 
