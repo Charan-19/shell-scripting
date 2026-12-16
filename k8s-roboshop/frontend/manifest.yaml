@@ -130,7 +130,7 @@ metadata:
     project: roboshop
     tier: web
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     component: frontend
     project: roboshop
