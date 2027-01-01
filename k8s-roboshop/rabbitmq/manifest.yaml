@@ -41,6 +41,7 @@ metadata:
    component: rabbitmq
    project: roboshop
    tier: database
+   
 spec:
  serviceName: "rabbitmq-headless"
  replicas: 2
@@ -55,6 +56,9 @@ spec:
        component: rabbitmq
        project: roboshop
        tier: database
+       tags.datadoghq.com/env: dev
+       tags.datadoghq.com/service: rabbitmq
+       tags.datadoghq.com/version: "2.0"
    spec:
      containers:
      - name: rabbitmq

@@ -34,6 +34,9 @@ spec:
        component: cart
        project: roboshop
        tier: app
+       tags.datadoghq.com/env: dev
+       tags.datadoghq.com/service: cart
+       tags.datadoghq.com/version: "2.0"
    spec:
      initContainers:
         - name: wait-for-redis

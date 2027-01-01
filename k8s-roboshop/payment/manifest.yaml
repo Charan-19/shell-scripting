@@ -50,6 +50,9 @@ spec:
         component: payment
         project: roboshop
         tier: app
+        tags.datadoghq.com/env: dev
+        tags.datadoghq.com/service: payment
+        tags.datadoghq.com/version: "2.0"
     spec:
       containers:
         - name: payment

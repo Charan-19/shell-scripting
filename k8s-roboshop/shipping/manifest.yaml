@@ -33,6 +33,9 @@ spec:
        component: shipping
        project: roboshop
        tier: app
+       tags.datadoghq.com/env: dev
+       tags.datadoghq.com/service: shipping
+       tags.datadoghq.com/version: "2.0"
    spec:
      containers:
      - name: shipping

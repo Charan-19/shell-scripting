@@ -27,12 +27,16 @@ spec:
      component: catalogue
      project: roboshop
      tier: app
+     
  template:
    metadata:
      labels:
        component: catalogue
        project: roboshop
        tier: app
+       tags.datadoghq.com/env: dev
+       tags.datadoghq.com/service: catalogue
+       tags.datadoghq.com/version: "2.0"
    spec:
      containers:
      - name: catalogue

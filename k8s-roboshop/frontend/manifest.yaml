@@ -94,6 +94,9 @@ spec:
         component: frontend
         project: roboshop
         tier: web
+        tags.datadoghq.com/env: dev
+        tags.datadoghq.com/service: frontend
+        tags.datadoghq.com/version: "2.0"
     spec:
       containers:
         - name: frontend

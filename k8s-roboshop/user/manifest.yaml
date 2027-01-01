@@ -34,6 +34,9 @@ spec:
        component: user
        project: roboshop
        tier: app
+       tags.datadoghq.com/env: dev
+       tags.datadoghq.com/service: user
+       tags.datadoghq.com/version: "2.0"
    spec:
      containers:
      - name: user
