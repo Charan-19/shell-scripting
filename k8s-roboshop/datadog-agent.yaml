@@ -1,0 +1,47 @@
+apiVersion: datadoghq.com/v2alpha1
+kind: DatadogAgent
+
+metadata:
+  name: datadog
+  namespace: datadog
+
+spec:
+  global:
+    clusterName: roboshop-lab
+    site: datadoghq.com
+
+    credentials:
+      apiSecret:
+        secretName: datadog-secret
+        keyName: api-key
+
+  features:
+
+    # Kubernetes object metrics
+    kubeStateMetricsCore:
+      enabled: true
+
+    # Kubernetes resource visibility
+    orchestratorExplorer:
+      enabled: true
+
+    # Disable log collection for now
+    logCollection:
+      enabled: false
+
+    # Disable APM for now
+    apm:
+      enabled: false
+
+    # Not required for our initial metrics-only setup
+    admissionController:
+      enabled: false
+
+    liveProcessCollection:
+      enabled: false
+
+    processDiscovery:
+      enabled: false
+
+    eventCollection:
+      collectKubernetesEvents: false
